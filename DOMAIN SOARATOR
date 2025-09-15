@@ -1,0 +1,24 @@
+const response = await fetch(
+  "https://api.thirdweb.com/v1/contracts/read",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-secret-key": "<YOUR_SECRET_KEY>",
+    },
+    body: JSON.stringify({
+      calls: [
+        {
+          contractAddress:
+            "0x1C15caBf64da3605E3f9d85A876EC53551e7F6b8",
+          method:
+            "function DOMAIN_SEPARATOR() view returns (bytes32 result)",
+          params: [],
+        },
+      ],
+      chainId: 137,
+    }),
+  },
+);
+
+const data = await response.json();
